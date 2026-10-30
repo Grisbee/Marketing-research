@@ -37,7 +37,6 @@ h2{margin:10px 0 2px;padding:3px 0;border-bottom:1.5px solid #000;font-size:14px
 .tile>.bx{position:absolute;top:6px;left:6px;width:13px;height:13px}
 .logo{display:grid;place-items:center;width:46%;aspect-ratio:1/1;margin:0 auto 4px;overflow:hidden}
 .logo img{max-width:92%;max-height:92%;object-fit:contain}
-.codes{margin:4px 0 6px 36px;font-size:10.5px}
 .bt{width:100%;margin-top:4px;border-collapse:collapse}
 .bt th,.bt td{padding:4px 5px;border:1px solid #000;font-size:10.5px;vertical-align:middle}
 .bt th{font-weight:600;text-align:center}
@@ -45,7 +44,10 @@ h2{margin:10px 0 2px;padding:3px 0;border-bottom:1.5px solid #000;font-size:14px
 .bt .logo{width:38px;margin:0 auto 2px}
 .bt td.c{text-align:center;white-space:nowrap}
 .bt tr{break-inside:avoid}
-.wbox{display:inline-block;width:72px;height:18px;border:1px solid #000}
+.bt tr.sub td{border-bottom:none}
+.bt tr.att td{padding:2px 5px;border-top:1px dotted #bbb;border-bottom:none}
+.bt tr.att td:first-child{padding-left:18px}
+.bt sup{font-size:8px;color:#666}
 .end{margin-top:12px;font-weight:700;text-align:center}
 </style>
 </head>
@@ -212,7 +214,6 @@ h2{margin:10px 0 2px;padding:3px 0;border-bottom:1.5px solid #000;font-size:14px
   <div class="opts"><span class="o"><i class="bx"></i>I don't know any of these brands</span></div></div>
 <div class="q"><div class="qt"><b>Q17</b>Questions about each brand the respondent knows</div>
   <div class="note">Fill in only the columns of brands ticked in Q16. Skip Q17 if none were ticked.</div>
-  <p class="codes"><b>Codes for Q17a:</b> 1 Low price / good value; 2 Consistent taste; 3 Stores everywhere; 4 Classic, long-established; 5 New drinks and collaborations; 6 Quality ingredients; 7 Trendy, stylish; 8 Nothing in particular</p>
   <table class="bt"><thead><tr>
     <th class="q17">Ask for each brand ticked in Q16</th>
     <th><div class="logo"><img src="../logos/chingshin.png" alt=""></div>Chingshin</th>
@@ -220,7 +221,15 @@ h2{margin:10px 0 2px;padding:3px 0;border-bottom:1.5px solid #000;font-size:14px
     <th><div class="logo"><img src="../logos/50lan.png" alt=""></div>50 Lan</th>
     <th><div class="logo"><img src="../logos/hachiyo.png" alt=""></div>Hachiyo</th>
   </tr></thead><tbody>
-    <tr><td><b>Q17a</b> Which of these describe this brand? <i>Write every code that applies, from the list above.</i></td><td class="c"><span class="wbox"></span></td><td class="c"><span class="wbox"></span></td><td class="c"><span class="wbox"></span></td><td class="c"><span class="wbox"></span></td></tr>
+    <tr class="sub"><td colspan="5"><b>Q17a</b> Which of these describe this brand? <i>Tick all that apply in each brand's column. “Nothing in particular” goes alone.</i></td></tr>
+    <tr class="att"><td>Low price / good value<sup>1</sup></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td></tr>
+    <tr class="att"><td>Consistent taste<sup>2</sup></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td></tr>
+    <tr class="att"><td>Stores everywhere<sup>3</sup></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td></tr>
+    <tr class="att"><td>Classic, long-established<sup>4</sup></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td></tr>
+    <tr class="att"><td>New drinks and collaborations<sup>5</sup></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td></tr>
+    <tr class="att"><td>Quality ingredients<sup>6</sup></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td></tr>
+    <tr class="att"><td>Trendy, stylish<sup>7</sup></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td></tr>
+    <tr class="att"><td>Nothing in particular<sup>8</sup></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td><td class="c"><i class="bx"></i></td></tr>
     <tr><td><b>Q17b</b> How often do you see its ads, collaborations or social media posts? <i>Circle: 1 = Never … 5 = Very often</i></td><td class="c">1&ensp;2&ensp;3&ensp;4&ensp;5</td><td class="c">1&ensp;2&ensp;3&ensp;4&ensp;5</td><td class="c">1&ensp;2&ensp;3&ensp;4&ensp;5</td><td class="c">1&ensp;2&ensp;3&ensp;4&ensp;5</td></tr>
     <tr><td><b>Q17c</b> How much do you like this brand? <i>Circle: 1 = Don't like it at all … 5 = Like it very much</i></td><td class="c">1&ensp;2&ensp;3&ensp;4&ensp;5</td><td class="c">1&ensp;2&ensp;3&ensp;4&ensp;5</td><td class="c">1&ensp;2&ensp;3&ensp;4&ensp;5</td><td class="c">1&ensp;2&ensp;3&ensp;4&ensp;5</td></tr>
   </tbody></table></div>
