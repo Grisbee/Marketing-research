@@ -7,7 +7,8 @@ Bubble tea survey for the Marketing Research course (Group 5).
 | `survey.html` | Online survey (English / 中文), hosted on GitHub Pages |
 | `logos/` | Brand logos used in Q16–Q17 |
 | `apps-script/Code.gs` | Google Apps Script that stores responses in a Google Sheet |
-| `paper/survey_paper.html` → `.pdf` | Printable paper form (English, A4) |
+| `paper/survey_paper_v2.html` → `.pdf` | Printable paper form matching `survey.html` (English, A4) |
+| `paper/survey_paper.html` → `.pdf` | Earlier paper form, kept for reference |
 
 ## Collecting responses in Google Sheets
 
@@ -50,5 +51,5 @@ The password only keeps casual visitors out: anyone can read it in the page sour
 
 ## Paper form
 
-Edit `paper/survey_paper.html`, then print it to PDF (Chrome: Print → Save as PDF, A4, no headers and footers).
+Edit `paper/survey_paper_v2.html`, then print it to PDF (Chrome: Print → Save as PDF, A4, no headers and footers).
 Keep it in sync with the questions in `survey.html`.

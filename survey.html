@@ -602,7 +602,7 @@ function renderStaff() {
   app.innerHTML = `
   <div class="wrap staff">
     <h2>Saved responses</h2>
-    <p>${n} ${n === 1 ? "response" : "responses"} saved in this browser${STUDY.sheetUrl ? `, ${load().filter(r => r.sent === false).length} not yet sent to Google Sheets` : ""}.</p>
+    <p>${n} ${n === 1 ? "response" : "responses"} saved in this browser${STUDY.sheetUrl ? `, ${load().filter(r => r.sent === false && isCurrentForm(r)).length} not yet sent to Google Sheets` : ""}.</p>
     <div class="btnrow">
       <button class="btn" id="exp" type="button">Download responses (CSV)</button>
       <button class="btn danger" id="clr" type="button">Delete saved responses</button>
@@ -898,10 +898,13 @@ async function deliver(rec) {
   retry.onclick = () => { retry.hidden = true; msg.textContent = tr("Saving your answers…"); deliver(rec); };
 }
 
+// Answers saved under an earlier questionnaire have no matching Sheet columns, so they are never
+// sent; the staff CSV keeps them whole in raw_answers.
+const isCurrentForm = r => !!r.answers && r.answers.Q6_freq !== undefined;
+
 // answers that could not be sent earlier on this device go out on the next visit
 async function flushUnsent() {
-  // Answers saved under an earlier questionnaire have no matching columns, so they stay local (staff CSV).
-  for (const r of load().filter(x => x.sent === false && x.answers && x.answers.Q6_freq !== undefined)) await sendRecord(r);
+  for (const r of load().filter(x => x.sent === false && isCurrentForm(x))) await sendRecord(r);
 }
 
 /* ===================== 5. CSV EXPORT ===================== */
@@ -953,7 +956,7 @@ function exportCSV() {
   const all = load();
   if (!all.length) { alert("There are no saved responses on this device yet."); return; }
   const cols = columns();
-  const lines = [cols.join(",")].concat(all.map(r => { const o = toRow(r); return cols.map(k => cell(o[k])).join(","); }));
+  const lines = [cols.concat("raw_answers").join(",")].concat(all.map(r => { const o = toRow(r); return cols.map(k => cell(o[k])).concat(cell(isCurrentForm(r) ? "" : JSON.stringify(r.answers))).join(","); }));
   const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
