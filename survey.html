@@ -204,12 +204,12 @@ const BRANDS = [
 const SHOW_NAMES_UNDER_LOGOS = true;  // false = recognition by logo only
 
 /* ===================== 2. ANSWER LISTS AND SCALES ===================== */
-const FREQ = [[5, "4 or more times a week"], [4, "2–3 times a week"], [3, "Once a week"], [2, "1–3 times a month"], [1, "Less than once a month"]];
+const FREQ = [[1, "Less than once a month"], [2, "1–3 times a month"], [3, "Once a week"], [4, "2–3 times a week"], [5, "4 or more times a week"]];
 const ASSOC = [[1, "Low price / good value"], [2, "Consistent taste"], [3, "Stores everywhere"], [4, "Classic, long-established"], [5, "New drinks and collaborations"], [6, "Quality ingredients"], [7, "Trendy, stylish"], [8, "Nothing in particular"]];
 const SEEN5 = [[1, "Never"], [2, "Rarely"], [3, "Sometimes"], [4, "Often"], [5, "Very often"]];
 const LIKE5 = [[1, "Don't like it at all"], [2, "Don't like it"], [3, "Neutral"], [4, "Like it"], [5, "Like it very much"]];
 const MAIN = [[1, "50 Lan 50嵐"], [2, "Chingshin Fu Chuan 清心福全"], [3, "Kebuke 可不可"], [4, "Hachiyo 八曜和茶"], [5, "Milksha 迷客夏"], [6, "UG Tea"], [7, "CoCo 都可"], [8, "Macu 麻古茶坊"], [99, "Other", true]];
-const MKT_GROUP = { 1: "minimal", 2: "mixed", 3: "heavy", 4: "heavy" };   // Q9_shops code → marketing intensity of the brand
+const MKT_GROUP = { 1: "minimal", 2: "mixed", 3: "heavy", 4: "heavy" };   // Q8_shop code → marketing intensity of the brand
 const AGREE = { labels: ["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"] };
 
 /* ===================== 2b. CHINESE TRANSLATION ===================== */
@@ -232,10 +232,10 @@ const ZH = {
   "Choose all that apply.": "可複選。",
   "Choose up to {n}.": "最多選 {n} 項。",
   "You can choose up to {n}. Untick one first.": "最多只能選 {n} 項，請先取消一項。",
-  "Type the shop name": "請輸入店名", "Other shop name": "其他店名",
+  "Please specify": "請說明", "Other, please specify": "其他，請說明",
   "Please answer this question.": "請回答這一題。",
   "Please answer every statement.": "請回答每一個敘述。",
-  "Please type the shop name.": "請輸入店名。",
+  "Please fill in the text box.": "請填寫文字欄位。",
   "Thank you!": "謝謝！",
   "Your answers are saved. 謝謝您的參與！": "你的回答已儲存，謝謝你的參與！",
   "Checking…": "檢查中…",
@@ -244,57 +244,63 @@ const ZH = {
   "We couldn't send your answers. Please check your internet connection and try again.": "無法送出你的回答，請檢查網路連線後再試一次。",
   "Try again": "再試一次",
   // sections
-  "About you": "關於你", "Your bubble tea habits": "你的手搖飲習慣", "Deals and new drinks": "優惠與新品",
-  "Social media and brands": "社群媒體與品牌", "Convenience and buying": "便利性與購買",
-  "Brands you know": "你認識的品牌", "After a campaign": "活動結束之後",
+  "About you": "關於你", "Your bubble tea habits": "你的手搖飲習慣", "Discounts and membership": "折扣與會員",
+  "Product innovation and social media": "產品創新與社群媒體", "Convenience and accessibility": "便利性與可及性",
+  "Brand familiarity and brands you know": "品牌熟悉度與你認識的品牌", "Campaign experience and purchasing behavior": "活動經驗與購買行為",
   "There are no right or wrong answers. Go with your first reaction.": "答案沒有對錯，請依照你的第一直覺作答。",
   "You said you know this brand. Three quick questions about it.": "你說你認識這個品牌，接下來有三個簡短的問題。",
-  // Q1–Q6
-  "Which of these describes you?": "以下哪一項最符合你的身分？",
-  "Taiwanese student": "台灣學生", "International student (including exchange)": "國際學生（包含交換生）",
+  // Q1–Q5
+  "Which best describes you?": "以下哪一項最符合你的身分？",
+  "Taiwanese student": "台灣學生", "International student (including exchange students)": "國際學生（包含交換生）",
   "Taiwanese, not a student": "台灣人，非學生", "International, not a student": "外籍人士，非學生",
-  "Age": "年齡", "30 or older": "30 歲以上",
   "Gender": "性別", "Male": "男", "Female": "女", "Other / prefer not to say": "其他／不願透露",
-  "What are you studying right now?": "你目前就讀的學位是？",
-  "Bachelor's": "學士", "Master's": "碩士", "PhD": "博士", "Exchange": "交換生",
-  "Where are you from?": "你來自哪裡？",
-  "Europe": "歐洲", "Africa": "非洲", "North America": "北美洲", "Latin America": "拉丁美洲",
-  "Australia & Oceania": "澳洲及大洋洲", "Southeast Asia": "東南亞",
-  "East Asia (Japan, Korea, China, Hong Kong, Macau)": "東亞（日本、韓國、中國、香港、澳門）", "Other Asia": "亞洲其他地區",
+  "Age": "年齡", "30 or older": "30 歲以上",
+  "What is your current study level?": "你目前就讀的學位是？",
+  "Bachelor's": "學士", "Master's": "碩士", "PhD": "博士", "Exchange student": "交換生",
   "How long have you been in Taiwan?": "你在台灣待多久了？",
   "Less than 6 months": "未滿 6 個月", "6–12 months": "6–12 個月", "1–2 years": "1–2 年", "More than 2 years": "超過 2 年",
-  // Q7–Q9
+  // Q6–Q9
   "How often do you buy bubble tea?": "你多久買一次手搖飲？",
   "4 or more times a week": "每週 4 次以上", "2–3 times a week": "每週 2–3 次", "Once a week": "每週 1 次",
   "1–3 times a month": "每月 1–3 次", "Less than once a month": "每月不到 1 次",
-  "How much do you usually pay for one drink?": "你通常一杯飲料花多少錢？",
+  "How much do you usually spend on one bubble tea drink?": "你通常一杯手搖飲花多少錢？",
   "Under NT$50": "未滿 NT$50", "NT$100 or more": "NT$100 以上",
-  "Which bubble tea shops do you usually buy from?": "你通常在哪些手搖飲店購買？",
+  "Which bubble tea shop do you buy from most often?": "你最常在哪一家手搖飲店購買？",
   "Other": "其他",
-  // agreement grids Q10–Q15
+  "How do you usually discover new bubble tea shops?": "你通常如何發現新的手搖飲店？",
+  "Instagram, TikTok, Facebook or other social media": "Instagram、TikTok、Facebook 或其他社群媒體",
+  "Friends or classmates": "朋友或同學", "Walking past the shop": "路過店家",
+  "Advertisements or promotional campaigns": "廣告或促銷活動",
+  // agreement grids Q10–Q15 and Q21
   "How much do you agree with these statements about {t}?": "你對以下關於「{t}」的敘述同意程度為何？",
   "Strongly disagree": "非常不同意", "Disagree": "不同意", "Neutral": "普通", "Agree": "同意", "Strongly agree": "非常同意",
-  "discounts and memberships": "折扣與會員",
+  "prices and promotions": "價格與促銷",
   "Discounts make me more likely to buy bubble tea.": "折扣會讓我更可能購買手搖飲。",
-  "Buy-one-get-one deals make me more likely to buy bubble tea.": "買一送一優惠會讓我更可能購買手搖飲。",
-  "Membership points or app rewards make me buy from the same shop more often.": "會員點數或 APP 回饋會讓我更常在同一家店購買。",
+  "Buy-one-get-one (BOGO) promotions make me more likely to buy bubble tea.": "買一送一優惠會讓我更可能購買手搖飲。",
+  "A first-time customer discount makes me more likely to try a new bubble tea shop.": "首購優惠會讓我更可能嘗試新的手搖飲店。",
+  "memberships and loyalty programs": "會員與集點方案",
+  "A points collection system makes me more likely to go back to a bubble tea shop.": "集點制度會讓我更可能再次光顧手搖飲店。",
+  "Being able to redeem points for free drinks or discounts makes me more likely to buy.": "可以用點數兌換免費飲料或折扣，會讓我更可能購買。",
+  "A simple sign-up process makes me more likely to join a membership program.": "加入流程簡單會讓我更可能加入會員。",
+  "Members-only promotions make me buy from a bubble tea shop more often.": "會員專屬優惠會讓我更常在手搖飲店購買。",
   "new drinks and collaborations": "新品與聯名",
-  "New or limited-edition drinks make me more likely to buy.": "新品或限定飲品會讓我更可能購買。",
-  "Collaborations with other brands or characters make me more likely to buy.": "與其他品牌或角色的聯名會讓我更可能購買。",
-  "Collaboration cups or merchandise can make me buy a drink.": "聯名杯或周邊商品可能會讓我因此買一杯飲料。",
-  "bubble tea shops on social media": "手搖飲店的社群媒體",
-  "Bubble tea shops' social media posts make me more likely to buy.": "手搖飲店的社群貼文會讓我更可能購買。",
-  "Influencer recommendations make me more likely to buy bubble tea.": "網紅推薦會讓我更可能購買手搖飲。",
+  "New or unique flavors make me more likely to buy bubble tea.": "新穎或獨特的口味會讓我更可能購買手搖飲。",
+  "Limited-edition or seasonal drinks make me more likely to visit a bubble tea shop.": "限定或季節飲品會讓我更可能前往手搖飲店。",
+  "Collaborations with popular brands, characters or celebrities make me more likely to buy from a bubble tea shop.": "與熱門品牌、角色或名人的聯名會讓我更可能在手搖飲店購買。",
+  "social media and influencers": "社群媒體與網紅",
+  "Attractive photos or videos of bubble tea make me more likely to visit a shop.": "吸引人的手搖飲照片或影片會讓我更可能前往店家。",
+  "Recommendations from content creators make me more likely to try a bubble tea shop.": "內容創作者的推薦會讓我更可能嘗試手搖飲店。",
   "Please choose 2 (Disagree) for this statement.": "這一題請選 2（不同意）。",
-  "Seeing a drink on social media makes me want to try it.": "在社群媒體上看到一款飲料會讓我想去試試看。",
+  "A bubble tea shop's own social media posts make me more likely to buy from it.": "手搖飲店自己的社群貼文會讓我更可能在那裡購買。",
+  "convenience": "便利性",
+  "I am more likely to buy bubble tea from shops near my university or on my way.": "我比較可能在學校附近或順路的店購買手搖飲。",
+  "Shops with English menus make me more likely to buy.": "有英文菜單的店會讓我更可能購買。",
+  "Self-ordering kiosks make me more likely to buy.": "自助點餐機會讓我更可能購買。",
+  "Cashless payment options (card, LINE Pay) make me more likely to buy.": "無現金支付（信用卡、LINE Pay）會讓我更可能購買。",
   "well-known bubble tea brands": "知名手搖飲品牌",
   "I am more likely to buy from a bubble tea brand I already know.": "我比較可能在已經認識的手搖飲品牌購買。",
   "I am more likely to buy from a brand that has been around for a long time.": "我比較可能在經營很久的品牌購買。",
-  "A brand's good reputation makes me more likely to buy from it.": "品牌的好口碑會讓我更可能在那裡購買。",
-  "convenience": "便利性",
-  "I am more likely to buy from a shop that is close to me or on my way.": "我比較可能在離我近或順路的店購買。",
-  "Short waiting times make me more likely to buy from a shop.": "等候時間短會讓我更可能在那家店購買。",
-  "Ordering ahead online or through delivery apps makes me more likely to buy.": "可以線上預訂或用外送 APP 點餐會讓我更可能購買。",
+  "A brand's premium reputation makes me more likely to buy from it.": "品牌的高端聲譽會讓我更可能在那裡購買。",
   "buying from bubble tea shops": "在手搖飲店消費",
   "When a bubble tea shop catches my interest, I am likely to buy from it.": "當一家手搖飲店引起我的興趣，我很可能會去購買。",
   "I am willing to try bubble tea shops I have not bought from before.": "我願意嘗試沒買過的手搖飲店。",
@@ -322,11 +328,7 @@ const ZH = {
   "Which ONE of these would most likely make you try a bubble tea shop you have never bought from?": "以下哪「一項」最可能讓你嘗試一家沒買過的手搖飲店？",
   "A membership welcome gift or app points": "入會禮或 APP 點數", "A collaboration or limited-edition drink": "聯名或限定飲品",
   "A social media post or influencer recommendation": "社群貼文或網紅推薦", "A friend's recommendation": "朋友推薦",
-  "Nothing, I stick to shops I know": "都不會，我只去熟悉的店",
-  "Which statement is closest to your view?": "哪一個敘述最接近你的看法？",
-  "A brand that advertises a lot seems more attractive to me": "常打廣告的品牌對我來說更有吸引力",
-  "Advertising makes no difference to me": "廣告對我沒有影響",
-  "A brand that doesn't need to advertise seems more trustworthy to me": "不需要打廣告的品牌讓我覺得更值得信任"
+  "Nothing, I stick to shops I know": "都不會，我只去熟悉的店"
 };
 let lang = "en";
 const tr = s => (lang === "zh" && ZH[s]) || s;
@@ -364,66 +366,68 @@ function brandSection(b) {
 
 const SECTIONS = [
   { id: "s1", part: 1, title: "About you", qs: [
-    { id: "Q1", v: "Q1_student", t: "single", text: "Which of these describes you?",
-      opts: [[1, "Taiwanese student"], [2, "International student (including exchange)"], [3, "Taiwanese, not a student"], [4, "International, not a student"]] },
-    { id: "Q2", v: "Q2_age", t: "single", h: true, text: "Age",
-      opts: [[1, "18–20"], [2, "21–24"], [3, "25–29"], [4, "30 or older"]] },
-    { id: "Q3", v: "Q3_gender", t: "single", h: true, text: "Gender",
+    { id: "Q1", v: "Q1_student", t: "single", text: "Which best describes you?",
+      opts: [[1, "Taiwanese student"], [2, "International student (including exchange students)"], [3, "Taiwanese, not a student"], [4, "International, not a student"]] },
+    { id: "Q2", v: "Q2_gender", t: "single", h: true, text: "Gender",
       opts: [[1, "Male"], [2, "Female"], [3, "Other / prefer not to say"]] },
-    { id: "Q4", v: "Q4_degree", t: "single", h: true, show: isStudent, text: "What are you studying right now?",
-      opts: [[1, "Bachelor's"], [2, "Master's"], [3, "PhD"], [4, "Exchange"]] },
-    { id: "Q5", v: "Q5_region", t: "single", cols: true, show: isIntl, text: "Where are you from?",
-      opts: [[1, "Europe"], [2, "Africa"], [3, "North America"], [4, "Latin America"], [5, "Australia & Oceania"], [6, "Southeast Asia"], [7, "East Asia (Japan, Korea, China, Hong Kong, Macau)"], [8, "Other Asia"]] },
-    { id: "Q6", v: "Q6_time", t: "single", show: isIntl, text: "How long have you been in Taiwan?",
+    { id: "Q3", v: "Q3_age", t: "single", h: true, text: "Age",
+      opts: [[1, "18–20"], [2, "21–24"], [3, "25–29"], [4, "30 or older"]] },
+    { id: "Q4", v: "Q4_degree", t: "single", h: true, show: isStudent, text: "What is your current study level?",
+      opts: [[1, "Bachelor's"], [2, "Master's"], [3, "PhD"], [4, "Exchange student"]] },
+    { id: "Q5", v: "Q5_time", t: "single", show: isIntl, text: "How long have you been in Taiwan?",
       opts: [[1, "Less than 6 months"], [2, "6–12 months"], [3, "1–2 years"], [4, "More than 2 years"]] }
   ]},
   { id: "s2", part: 2, title: "Your bubble tea habits", qs: [
-    { id: "Q7", v: "Q7_freq", t: "single", text: "How often do you buy bubble tea?", opts: FREQ },
-    { id: "Q8", v: "Q8_spend", t: "single", h: true, text: "How much do you usually pay for one drink?",
+    { id: "Q6", v: "Q6_freq", t: "single", text: "How often do you buy bubble tea?", opts: FREQ },
+    { id: "Q7", v: "Q7_spend", t: "single", h: true, text: "How much do you usually spend on one bubble tea drink?",
       opts: [[1, "Under NT$50"], [2, "NT$50–64"], [3, "NT$65–79"], [4, "NT$80–99"], [5, "NT$100 or more"]] },
-    { id: "Q9", v: "Q9_shops", t: "multi", cols: true, text: "Which bubble tea shops do you usually buy from?", opts: MAIN }
+    { id: "Q8", v: "Q8_shop", t: "single", cols: true, text: "Which bubble tea shop do you buy from most often?", opts: MAIN },
+    { id: "Q9", v: "Q9_discover", t: "multi", cols: true, text: "How do you usually discover new bubble tea shops?",
+      opts: [[1, "Instagram, TikTok, Facebook or other social media"], [2, "Friends or classmates"], [3, "Walking past the shop"], [4, "Advertisements or promotional campaigns"], [99, "Other", true]] }
   ]},
-  // Q10–Q14 each measure one strategy group by its effect on buying, not by liking:
-  // X1 Discount & Membership, X2 Product Innovation & Collaboration, X3 Social media,
-  // X4 Brand Familiarity & Trust, X5 Convenience & Accessibility.
-  { id: "s3", part: 3, title: "Deals and new drinks", intro: "There are no right or wrong answers. Go with your first reaction.", qs: [
-    agreeGrid("Q10", "X1", "discounts and memberships", [
+  // Q10–Q15 each measure one strategy group by its effect on buying, not by liking.
+  // Variable names are new on purpose: X1–X5 meant other groups in earlier versions,
+  // and the Google Sheet matches answers to columns by name.
+  { id: "s3", part: 3, title: "Discounts and membership", intro: "There are no right or wrong answers. Go with your first reaction.", qs: [
+    agreeGrid("Q10", "PROMO", "prices and promotions", [
       ["1", "Discounts make me more likely to buy bubble tea."],
-      ["2", "Buy-one-get-one deals make me more likely to buy bubble tea."],
-      ["3", "Membership points or app rewards make me buy from the same shop more often."]]),
-    agreeGrid("Q11", "X2", "new drinks and collaborations", [
-      ["1", "New or limited-edition drinks make me more likely to buy."],
-      ["2", "Collaborations with other brands or characters make me more likely to buy."],
-      ["3", "Collaboration cups or merchandise can make me buy a drink."]])
+      ["2", "Buy-one-get-one (BOGO) promotions make me more likely to buy bubble tea."],
+      ["3", "A first-time customer discount makes me more likely to try a new bubble tea shop."]]),
+    agreeGrid("Q11", "MEMBER", "memberships and loyalty programs", [
+      ["1", "A points collection system makes me more likely to go back to a bubble tea shop."],
+      ["2", "Being able to redeem points for free drinks or discounts makes me more likely to buy."],
+      ["3", "A simple sign-up process makes me more likely to join a membership program."],
+      ["4", "Members-only promotions make me buy from a bubble tea shop more often."]])
   ]},
-  { id: "s4", part: 4, title: "Social media and brands", qs: [
-    agreeGrid("Q12", "X3", "bubble tea shops on social media", [
-      ["1", "Bubble tea shops' social media posts make me more likely to buy."],
-      ["2", "Influencer recommendations make me more likely to buy bubble tea."],
+  { id: "s4", part: 4, title: "Product innovation and social media", qs: [
+    agreeGrid("Q12", "INNOV", "new drinks and collaborations", [
+      ["1", "New or unique flavors make me more likely to buy bubble tea."],
+      ["2", "Limited-edition or seasonal drinks make me more likely to visit a bubble tea shop."],
+      ["3", "Collaborations with popular brands, characters or celebrities make me more likely to buy from a bubble tea shop."]]),
+    agreeGrid("Q13", "SOCIAL", "social media and influencers", [
+      ["1", "Attractive photos or videos of bubble tea make me more likely to visit a shop."],
+      ["2", "Recommendations from content creators make me more likely to try a bubble tea shop."],
       ["attn", "Please choose 2 (Disagree) for this statement."],
-      ["3", "Seeing a drink on social media makes me want to try it."]]),
-    agreeGrid("Q13", "X4", "well-known bubble tea brands", [
+      ["3", "A bubble tea shop's own social media posts make me more likely to buy from it."]])
+  ]},
+  { id: "s5", part: 5, title: "Convenience and accessibility", qs: [
+    agreeGrid("Q14", "CONV", "convenience", [
+      ["1", "I am more likely to buy bubble tea from shops near my university or on my way."],
+      ["2", "Shops with English menus make me more likely to buy."],
+      ["3", "Self-ordering kiosks make me more likely to buy."],
+      ["4", "Cashless payment options (card, LINE Pay) make me more likely to buy."]])
+  ]},
+  { id: "s6", part: 6, title: "Brand familiarity and brands you know", qs: [
+    agreeGrid("Q15", "BRAND", "well-known bubble tea brands", [
       ["1", "I am more likely to buy from a bubble tea brand I already know."],
       ["2", "I am more likely to buy from a brand that has been around for a long time."],
-      ["3", "A brand's good reputation makes me more likely to buy from it."]])
-  ]},
-  { id: "s5", part: 5, title: "Convenience and buying", qs: [
-    agreeGrid("Q14", "X5", "convenience", [
-      ["1", "I am more likely to buy from a shop that is close to me or on my way."],
-      ["2", "Short waiting times make me more likely to buy from a shop."],
-      ["3", "Ordering ahead online or through delivery apps makes me more likely to buy."]]),
-    agreeGrid("Q15", "Y", "buying from bubble tea shops", [
-      ["1", "When a bubble tea shop catches my interest, I am likely to buy from it."],
-      ["2", "I am willing to try bubble tea shops I have not bought from before."],
-      ["3", "I intend to buy from a new bubble tea shop in the near future."]])
-  ]},
-  { id: "s6", part: 6, title: "Brands you know", qs: [
+      ["3", "A brand's premium reputation makes me more likely to buy from it."]]),
     { id: "Q16", v: "Q16_aware", t: "multi", tiles: true, excl: "none", hint: "Tap every logo you recognise.",
       text: "Which of these bubble tea brands do you know?",
       opts: BRANDS.map(b => [b.id, b.name]).concat([["none", "I don't know any of these brands"]]) }
   ]},
   ...BRANDS.map(brandSection),
-  { id: "s7", part: 7, title: "After a campaign", qs: [
+  { id: "s7", part: 7, title: "Campaign experience and purchasing behavior", qs: [
     { id: "Q18", v: "Q18_because", t: "multi", excl: 6, text: "In the past 3 months, have you bought bubble tea mainly because of any of these?",
       opts: [[1, "A discount or buy-one-get-one offer"], [2, "Membership or app points rewards"], [3, "A collaboration cup or merchandise"], [4, "A limited-edition or seasonal drink"], [5, "A social media post or influencer"], [7, "A shop close to me or on my way"], [6, "None of these"]] },
     { id: "Q19", v: "Q19_after", t: "single", show: boughtByPromo,
@@ -431,8 +435,10 @@ const SECTIONS = [
       opts: [[1, "Yes, I still buy there regularly"], [2, "Sometimes"], [3, "Rarely"], [4, "No, I stopped"]] },
     { id: "Q20", v: "Q20_trynew", t: "single", text: "Which ONE of these would most likely make you try a bubble tea shop you have never bought from?",
       opts: [[1, "A discount or buy-one-get-one offer"], [2, "A membership welcome gift or app points"], [3, "A collaboration or limited-edition drink"], [4, "A social media post or influencer recommendation"], [7, "A shop close to me or on my way"], [5, "A friend's recommendation"], [6, "Nothing, I stick to shops I know"]] },
-    { id: "Q21", v: "Q21_attitude", t: "single", text: "Which statement is closest to your view?",
-      opts: [[1, "A brand that advertises a lot seems more attractive to me"], [2, "Advertising makes no difference to me"], [3, "A brand that doesn't need to advertise seems more trustworthy to me"]] }
+    agreeGrid("Q21", "Y", "buying from bubble tea shops", [
+      ["1", "When a bubble tea shop catches my interest, I am likely to buy from it."],
+      ["2", "I am willing to try bubble tea shops I have not bought from before."],
+      ["3", "I intend to buy from a new bubble tea shop in the near future."]])
   ]}
 ];
 const PARTS = Math.max(...SECTIONS.map(s => s.part));
@@ -686,8 +692,8 @@ function renderOpts(q, c) {
     (brand ? tiles : list).appendChild(lab);
     if (other) {
       const t = document.createElement("input");
-      t.type = "text"; t.className = "other"; t.placeholder = tr("Type the shop name"); t.hidden = true;
-      t.setAttribute("aria-label", tr("Other shop name"));
+      t.type = "text"; t.className = "other"; t.placeholder = tr("Please specify"); t.hidden = true;
+      t.setAttribute("aria-label", tr("Other, please specify"));
       t.value = A[q.v + "_other"] || "";
       t.addEventListener("input", () => { A[q.v + "_other"] = t.value; c.classList.remove("err"); refresh(); });
       list.appendChild(t);
@@ -788,7 +794,7 @@ function validate() {
       ok = !miss.length; msg = tr("Please answer every statement.");
     }
     const oc = otherCode(q);
-    if (ok && oc !== undefined && (v === oc || (Array.isArray(v) && v.includes(oc))) && !(A[q.v + "_other"] || "").trim()) { ok = false; msg = tr("Please type the shop name."); }
+    if (ok && oc !== undefined && (v === oc || (Array.isArray(v) && v.includes(oc))) && !(A[q.v + "_other"] || "").trim()) { ok = false; msg = tr("Please fill in the text box."); }
     c.classList.toggle("err", !ok);
     if (!ok) { c.querySelector(".q-err").textContent = msg; if (!first) first = c; }
   });
@@ -894,7 +900,8 @@ async function deliver(rec) {
 
 // answers that could not be sent earlier on this device go out on the next visit
 async function flushUnsent() {
-  for (const r of load().filter(x => x.sent === false)) await sendRecord(r);
+  // Answers saved under an earlier questionnaire have no matching columns, so they stay local (staff CSV).
+  for (const r of load().filter(x => x.sent === false && x.answers && x.answers.Q6_freq !== undefined)) await sendRecord(r);
 }
 
 /* ===================== 5. CSV EXPORT ===================== */
@@ -906,7 +913,7 @@ function columns() {
     else cols.push(q.v);
     if (otherCode(q) !== undefined) cols.push(q.v + "_other");
   }));
-  cols.push("buys_mkt_minimal", "buys_mkt_mixed", "buys_mkt_heavy", "attn_pass");
+  cols.push("main_shop_mkt_minimal", "main_shop_mkt_mixed", "main_shop_mkt_heavy", "attn_pass");
   return cols;
 }
 
@@ -929,9 +936,9 @@ function toRow(r) {
     if (otherCode(q) !== undefined) o[q.v + "_other"] = a[q.v + "_other"] || "";
   }));
   ["minimal", "mixed", "heavy"].forEach(g => {
-    o[`buys_mkt_${g}`] = Array.isArray(a.Q9_shops) ? (a.Q9_shops.some(c => MKT_GROUP[c] === g) ? 1 : 0) : "";
+    o[`main_shop_mkt_${g}`] = a.Q8_shop === undefined ? "" : (MKT_GROUP[a.Q8_shop] === g ? 1 : 0);
   });
-  const at = a.X3 && a.X3.attn;
+  const at = a.SOCIAL && a.SOCIAL.attn;
   o.attn_pass = at === undefined ? "" : (at === 2 ? 1 : 0);
   return o;
 }
