@@ -5,10 +5,10 @@ Bubble tea survey for the Marketing Research course (Group 5).
 | Path | What it is |
 |------|------------|
 | `survey.html` | Online survey (English / 中文), hosted on GitHub Pages |
-| `logos/` | Brand logos used in Q16–Q17 |
+| `logos/` | Brand logos used in Q22 |
 | `apps-script/Code.gs` | Google Apps Script that stores responses in a Google Sheet |
-| `paper/survey_paper_v2.html` → `.pdf` | Printable paper form matching `survey.html` (English, A4) |
-| `paper/survey_paper.html` → `.pdf` | Earlier paper form, kept for reference |
+| `paper/survey_paper_v5.html` → `.pdf` | Printable paper form matching `survey.html` (English, A4) |
+| `paper/survey_paper*.html` → `.pdf` | Earlier paper forms, kept for reference |
 
 ## Collecting responses in Google Sheets
 
