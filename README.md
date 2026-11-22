@@ -51,5 +51,5 @@ The password only keeps casual visitors out: anyone can read it in the page sour
 
 ## Paper form
 
-Edit `paper/survey_paper_v2.html`, then print it to PDF (Chrome: Print → Save as PDF, A4, no headers and footers).
+Edit `paper/survey_paper_v5.html`, then print it to PDF (Chrome: Print → Save as PDF, A4, no headers and footers).
 Keep it in sync with the questions in `survey.html`.

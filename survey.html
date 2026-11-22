@@ -629,7 +629,7 @@ function renderStaff() {
   app.innerHTML = `
   <div class="wrap staff">
     <h2>Saved responses</h2>
-    <p>${n} ${n === 1 ? "response" : "responses"} saved in this browser${STUDY.sheetUrl ? `, ${load().filter(r => r.sent === false && isCurrentForm(r)).length} not yet sent to Google Sheets` : ""}.</p>
+    <p>${n} ${n === 1 ? "response" : "responses"} saved in this browser${STUDY.sheetUrl ? `, ${load().filter(r => r.sent === false && isCurrentForm(r)).length} not yet sent to Google Sheets` : ""}.${STUDY.sheetUrl && load().some(r => r.sent === false && !isCurrentForm(r)) ? ` ${load().filter(r => r.sent === false && !isCurrentForm(r)).length} unsent from an earlier questionnaire are only in the CSV.` : ""}</p>
     <div class="btnrow">
       <button class="btn" id="exp" type="button">Download responses (CSV)</button>
       <button class="btn danger" id="clr" type="button">Delete saved responses</button>
@@ -860,7 +860,7 @@ function prune() {
 function finish() {
   prune();
   const end = new Date();
-  const rec = { id: meta.id, status: "complete", start: meta.start, end: end.toISOString(),
+  const rec = { id: meta.id, form: "v5", status: "complete", start: meta.start, end: end.toISOString(),
     dur: Math.round((end - new Date(meta.start)) / 1000),
     lang: meta.lang, email: meta.email, answers: A, sent: false };
   const all = load(); all.push(rec); save(all);   // local copy first, so nothing is lost if sending fails
@@ -937,7 +937,7 @@ async function flushUnsent() {
 
 /* ===================== 5. CSV EXPORT ===================== */
 function columns() {
-  const cols = ["resp_id", "status", "start_time", "end_time", "duration_sec", "lang", "email"];
+  const cols = ["resp_id", "form", "status", "start_time", "end_time", "duration_sec", "lang", "email"];
   SECTIONS.forEach(s => s.qs.forEach(q => {
     if (q.t === "multi") q.opts.forEach(([c]) => cols.push(`${q.v}_${c}`));
     else if (q.t === "grid") { q.rows.forEach(([k]) => cols.push(`${q.v}_${k}`)); if (q.construct) cols.push(`${q.v}_mean`); }
@@ -949,7 +949,8 @@ function columns() {
 
 function toRow(r) {
   const a = r.answers;
-  const o = { resp_id: r.id, status: r.status, start_time: r.start, end_time: r.end, duration_sec: r.dur,
+  // Records saved before the v5 form have no "form" field and stay blank here.
+  const o = { resp_id: r.id, form: r.form || "", status: r.status, start_time: r.start, end_time: r.end, duration_sec: r.dur,
               lang: r.lang || "en", email: r.email || "" };
   SECTIONS.forEach(s => s.qs.forEach(q => {
     const v = a[q.v];
